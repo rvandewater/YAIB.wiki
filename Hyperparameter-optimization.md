@@ -1,5 +1,3 @@
-### Hyperparameter Tuning
-
 To understand how a parameter can be automatically tuned via bayesian optimization, let's look at the following example
 configuration:
 
