@@ -1,5 +1,3 @@
-## Creating a preprocessing pipeline
-
 Our preprocessing pipeline is set up to be as general as possible and
 allows for custom implementations, defined as subclass from the
 `Preprocessor` class and passed as a command-line argument. For our
