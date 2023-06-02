@@ -1,27 +1,10 @@
-In the snipper below we see the configuration for the LSTM model. We first
-define the generating features from dynamic data (relevant for
-traditional ml). Then we bind the LSTM model with a gin flag. After
-this, the hyperparameters are specified. The optimizer and encoder
-parameters are then specified. Note that we can specify ranges of
-hyperparameters to be tuned by the hyperparameter optimizer. Settings
-for this can be found in the bottom cluster of code.
-``` {#code:lstm-gin .python frame="single" float="h" style="pycharm" language="Python" caption="\\textit{Example configuration for hyperparameters of LSTM.} Tunable hyperparameter ranges can be floating points, integers, and categorical values." columns="fullflexible" label="code:lstm-gin" basicstyle="\\ttfamily\\tiny"}
-import gin.torch.external_configurables
-import icu_benchmarks.models.wrappers
-import icu_benchmarks.models.encoders
+### Hyperparameter Tuning
 
-default_preprocessor.generate_features = False
+To understand how a parameter can be automatically tuned via bayesian optimization, let's look at the following example
+configuration:
 
-# Train params
-train_common.model = @DLWrapper()
-
-DLWrapper.encoder = @LSTMNet()
-DLWrapper.optimizer_fn = @Adam
-DLWrapper.train.epochs = 1000
-DLWrapper.train.batch_size = 64
-DLWrapper.train.patience = 10
-DLWrapper.train.min_delta = 1e-4
-
+```
+...
 # Optimizer params
 optimizer/hyperparameter.class_to_tune = @Adam
 optimizer/hyperparameter.weight_decay = 1e-6
@@ -30,13 +13,57 @@ optimizer/hyperparameter.lr = (1e-5, 3e-4)
 # Encoder params
 model/hyperparameter.class_to_tune = @LSTMNet
 model/hyperparameter.num_classes = %NUM_CLASSES
-model/hyperparameter.hidden_dim = (32, 256, "log-uniform", 2)
+model/hyperparameter.hidden_dim = (32, 256)
 model/hyperparameter.layer_dim = (1, 3)
 
-# Hyperparamter tuning
-tune_hyperparameters.scopes = ["model", "optimizer"]
-tune_hyperparameters.n_initial_points = 5
-tune_hyperparameters.n_calls = 30
-tune_hyperparameters.folds_to_tune_on = 2
+tune_hyperparameters.scopes = ["model", "optimizer"]  # defines the scopes that the random search runs in
+tune_hyperparameters.n_initial_points = 5  # defines random points to initilaize gaussian process
+tune_hyperparameters.n_calls = 30  # numbe rof iterations to find best set of hyperparameters
+tune_hyperparameters.folds_to_tune_on = 2  # number of folds to use to evaluate set of hyperparameters
 ```
+
+In this example, we have the two scopes `model` and `optimizer`, the scopes take care of adding the parameters only to the
+pertinent classes.
+For each scope a `class_to_tune` needs to be set to the class it represents, in this case `LSTMNet` and `Adam`
+respectively.
+We can add whichever parameter we want to the classes following this syntax:
+
+```
+tune_hyperparameters.scopes = ["<scope>", ...]
+<scope>/hyperparameter.class_to_tune = @<SomeClass>
+<scope>/hyperparameter.<param> = ['list', 'of', 'possible', 'values']
+```
+
+If we run `experiments` and want to overwrite the model configuration, this can be done easily:
+
+```
+include "configs/tasks/Mortality_At24Hours.gin"
+include "configs/models/LSTM.gin"
+
+optimizer/hyperparameter.lr = 1e-4
+
+model/hyperparameter.hidden_dim = [100, 200]
+```
+
+This configuration for example overwrites the `lr` parameter of `Adam` with a concrete value,
+while it only specifies a different search space for `hidden_dim` of `LSTMNet` to run the random search on.
+
+The same holds true for the command line. Setting the following flag would achieve the same result (make sure to only have
+spaces between parameters):
+
+```
+-hp optimizer/hyperparameter.lr=1e-4 model/hyperparameter.hidden_dim='[100,200]'
+```
+
+There is an implicit hierarchy, independent of where the parameters are added (`model.gin`, `experiment.gin` or CLI `-hp`):
+
+```
+LSTM.hidden_dim = 8                         # always takes precedence
+model/hyperparameter.hidden_dim = 6         # second most important
+model/hyperparameter.hidden_dim = (4, 6)    # only evaluated if the others aren't found in gin configs and CLI
+```
+
+The hierarchy CLI `-hp` > `experiment.gin` > `model.gin` is only important for bindings on the same "level" from above.
+
+
 
