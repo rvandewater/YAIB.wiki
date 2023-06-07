@@ -12,8 +12,6 @@ icu-benchmarks train \
     -l ../yaib_logs/ 
 ```
 
-For more details on how to implement new imputation methods, visit [this document](docs/imputation_methods.md).
-
 ## Training a Classification model using a pretrained imputation model
 
 Below is an example call to train a classification model using a pretrained imputation model:
