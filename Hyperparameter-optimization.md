@@ -67,13 +67,12 @@ Hyperparameters were chosen to be mostly identical to
 the HiRID benchmark, to improve
 comparability and for reasons of reproducibility. However, we have
 chosen to allow for continuous ranges of hyperparameters in some cases,
-to improve the performance and functionality of
-[yaib]{acronym-label="yaib" acronym-form="singular+abbrv"}.
+to improve the performance and functionality of YAIB.
 Log-uniform means that the parameters are sampled according to the
 reciprocal distribution:
 $$f(x;a,b)={\frac {1}{x[\log _{e}(b)-\log _{e}(a)]}}\quad {\text{ for }}a\leq x\leq b{\text{ and }}a>0.$$
 Uniform means that the parameters are sampled according to the uniform
 distribution:
 
-$$f(x)={\begin{cases}{\frac {1}{b-a}}&\mathrm {for} \ a\leq x\leq b,\\[8pt]0&\mathrm {for} \ x<a\ \mathrm {or} \ x>b\end{cases}}$$
+$$f(x)={\begin{cases}{\frac {1}{b-a}}& \mathrm {for} \ a\leq x\leq b,\\\mathrm {for} \ x<a\ \mathrm {or} \ x>b\end{cases}}$$
 
