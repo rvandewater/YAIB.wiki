@@ -3,5 +3,5 @@ Welcome to the Yet Another ICU Benchmark wiki. We include information on how to 
 
 # Adding to YAIB
 We document adding several components to our end-to-end pipeline:
-- [Adding a model](wiki/Adding a new model)
+- [Adding a model](wiki/Adding-a-new-model)
 
