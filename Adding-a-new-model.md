@@ -1,7 +1,13 @@
 We allow prediction models to be easily added and integrated into a Pytorch Lightning module. This
 incorporates advanced logging and debugging capabilities, as well as
-built-in parallelism. Our interface derives from the [`BaseModule`](https://lightning.ai/docs/pytorch/stable/common/lightning_module.html)
+built-in parallelism. Our interface derives from the [`BaseModule`](https://lightning.ai/docs/pytorch/stable/common/lightning_module.html).
 
+Adding a model consists of three steps:
+1. Add a model through the existing `MLPredictionWrapper` or `DLPredictionWrapper`.
+2. Add a GIN config file to bind hyperparameters.
+3. Execute YAIB using a simple command.
+
+We detail particular steps below and describe specifics for each case.
 ## Regular ML
 For standard Scikit-Learn type models (e.g., LGBM), one can
 simply wrap `MLPredictionWrapper` the function with minimal code
@@ -18,7 +24,7 @@ class RFClassifier(MLWrapper):
     def model_args(self, *args, **kwargs):
         return RandomForestClassifier(*args, **kwargs)
 ```
-## Adding Pytorch deep learning models
+## Adding DL models
 It is relatively straightforward to add new Pytorch models to YAIB. We first provide a standard RNN-model which needs no extra components. Then, we show the implementation of the Temporal Fusion Transformer model.
 
 ### Standard RNN-model
@@ -52,13 +58,15 @@ class RNNet(DLPredictionWrapper):
         pred = self.logit(out)
         return pred
 ```
-### Adding a Temporal Fusion Transformer model
+### Adding a SOTA model: Temporal Fusion Transformer
 There are two main questions when you want to add a more complex model:
 
-* _Does the model expect the data to be in a certain format?_ This might require adapting the `PredictionDataset`.
 * _Do you want to manually define the model or use an existing library?_ This might require adapting the `DLPredictionWrapper`.
+* _Does the model expect the data to be in a certain format?_ This might require adapting the `PredictionDataset`.
+
 By adapting, we mean creating a new subclass that inherits most functionality to avoid code duplication, is future-proof, and follows good coding practices.
-First, you can add modules to `models/layers.py` to be able to use them for your model.
+
+First, you can add modules to `models/layers.py` to use them for your model.
 ``` {#code:building blocks frame="single" style="pycharm" caption="\\textit{Example building block}" label="code: layers" columns="fullflexible"}
 class StaticCovariateEncoder(nn.Module):
     """
@@ -85,6 +93,7 @@ class StaticCovariateEncoder(nn.Module):
 ```
 Note that we can create modules out of modules as well.
 
+### Adapting the `DLPredictionWrapper`
 The next step is to use the building blocks defined in layers.py or modules from an existing library to add to the model in `models/dl_models.py`. In this In this case, we use the Pytorch-forecasting library (https://github.com/jdb78/pytorch-forecasting):
 
 ``` {#code:dl-model-definition frame="single" style="pycharm" caption="\\textit{Example DL model definition}" label="code:dl-model-definition" columns="fullflexible"}
@@ -105,7 +114,7 @@ class TFTpytorch(DLPredictionWrapper):
         return pred
 ```
 
-### Custom Dataloader
+### Adapting the `PredictionDataset`
 Some models require an adjusted dataloader to facilitate, for example, explainability methods. In this case, changes need to be made to the `data/loader.py` file to ensure the data loader returns the data in the correct format.
 This can be done by creating a class that inherits from PredictionDataset and editing the get_item method.
 ``` {#code:dataset frame="single" style="pycharm" caption="\\textit{Example custom dataset definition}" label="code: dataset" columns="fullflexible"}
