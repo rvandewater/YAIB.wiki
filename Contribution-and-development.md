@@ -5,7 +5,7 @@ YAIB is in active development. The following sections could be relevant for addi
 The following libraries are important to the operation of YAIB:
 
 - [Pandas](https://github.com/pandas-dev/pandas): Popular data structure framework.
-- [ReciPys](https://github.com/rvandewater/recipys): A modular preprocessing package for Pandas dataframes.
+- [ReciPys](https://github.com/anonymized-user/recipys): A modular preprocessing package for Pandas dataframes.
 - [Pytorch](https://pytorch.org/): An open source machine learning framework for deep learning applications.
 - [Pytorch Lightning](https://www.pytorchlightning.ai/): A lightweight Pytorch wrapper for AI research.
 - [Pytorch Ignite](https://github.com/pytorch/ignite): Library for training and evaluating neural networks in Pytorch.

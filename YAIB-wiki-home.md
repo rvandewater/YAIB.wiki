@@ -1,5 +1,5 @@
 Welcome to the Yet Another ICU Benchmark wiki. We include information on how to use YAIB and how to extend it.
-![YAIB Logo](https://github.com/rvandewater/YAIB/blob/development/docs/figures/yaib_logo.png)
+![YAIB Logo](https://github.com/anonymized-user/YAIB/blob/development/docs/figures/yaib_logo.png)
 # 👩‍💻Usage
 ## Quickstart 🚀 (demo data)
 The authors of MIMIC-III and eICU have made a small demo dataset available to demonstrate their use. They can be found on Physionet: [MIMIC-III Clinical Database Demo](https://physionet.org/content/mimiciii-demo/1.4/) and [eICU Collaborative Research Database Demo](https://physionet.org/content/eicu-crd-demo/2.0.1/). These datasets are published under the [Open Data Commons Open Database License v1.0](https://opendatacommons.org/licenses/odbl/1-0/) and can be used without credentialing procedure. We have created demo cohorts processed **solely from these datasets** for each of our currently supported task endpoints. To the best of our knowledge, this complies with the license and the respective dataset author's instructions. Usage of the task cohorts and the dataset is only permitted with the above license.
@@ -45,8 +45,8 @@ The development guide for contributing new parts to YAIB can be found [here](wik
 
 The following repositories may be relevant as well:
 
-- [YAIB-cohorts](https://github.com/rvandewater/YAIB-cohorts): Cohort generation for YAIB.
-- [YAIB-models](https://github.com/rvandewater/YAIB-models): Pretrained models for YAIB.
-- [ReciPys](https://github.com/rvandewater/ReciPys): Preprocessing package for YAIB pipelines.
+- [YAIB-cohorts](https://github.com/anonymized-user/YAIB-cohorts): Cohort generation for YAIB.
+- [YAIB-models](https://github.com/anonymized-user/YAIB-models): Pretrained models for YAIB.
+- [ReciPys](https://github.com/anonymized-user/ReciPys): Preprocessing package for YAIB pipelines.
 
 

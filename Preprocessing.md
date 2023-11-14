@@ -11,7 +11,7 @@ settings) and `apply(data)` (which returns the preprocessed data
 dictionary of features and labels for each of the train, validate, and
 test splits)
 
-``` {#code:preprocessing-definition .python frame="single" style="pycharm" language="Python" caption="\\textit{Example preprocessing pipeline structure.} See \\url{https://github.com/rvandewater/YAIB/blob/development/icu_benchmarks/data/preprocessor.py} for the full file." label="code:preprocessing-definition" columns="fullflexible" basicstyle="\\ttfamily\\tiny"}
+``` {#code:preprocessing-definition .python frame="single" style="pycharm" language="Python" caption="\\textit{Example preprocessing pipeline structure.} See \\url{https://github.com/anonymized-user/YAIB/blob/development/icu_benchmarks/data/preprocessor.py} for the full file." label="code:preprocessing-definition" columns="fullflexible" basicstyle="\\ttfamily\\tiny"}
 @gin.configurable("base_classification_preprocessor")
 class DefaultClassificationPreprocessor(Preprocessor):
     def __init__(self, generate_features: bool = True, scaling: bool = True, use_static_features: bool = True):

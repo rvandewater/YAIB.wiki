@@ -1,5 +1,5 @@
 # General Instructions
-Please clone the [YAIB-cohorts repository](https://github.com/rvandewater/YAIB-cohorts).
+Please clone the [YAIB-cohorts repository](https://github.com/anonymized-user/YAIB-cohorts).
 
 # Replicate the cohorts within R
 The following instructions assume that the YAIB-cohorts/R is the current working directory in your R session. 

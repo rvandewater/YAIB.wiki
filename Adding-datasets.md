@@ -2,7 +2,7 @@
 Users can supply their own datasets in a specific format. Alternatively, some minor modifications to the codebase are necessary in other cases.
 
 Adding a new dataset type can be easily done by providing it in a `.gin`
-task definition file, see [the task definition for binary classification](https://github.com/rvandewater/YAIB/blob/development/configs/tasks/BinaryClassification.gin). Note, however, that any datasets formatted in the default way do not require any changes to be
+task definition file, see [the task definition for binary classification](https://github.com/anonymized-user/YAIB/blob/development/configs/tasks/BinaryClassification.gin). Note, however, that any datasets formatted in the default way do not require any changes to be
 used by YAIB. By
 default, we have chosen to work with the Apache
 parquet file format, which is a modern,
@@ -11,10 +11,10 @@ storage due to efficient data compression. We separate the data into
 three separate files: `DYNAMIC`, `STATIC`, and `OUTCOME`; this is
 defined for dynamic variables (that change during the stay), constant
 parameters, and the prediction task label respectively. Our [cohort
-definition code](https://github.com/rvandewater/YAIB-cohorts) produces
+definition code](https://github.com/anonymized-user/YAIB-cohorts) produces
 the files exactly in this format. Furthermore, we see the concept of
 `roles` with the definition of the `vars` dictionary. These roles are
-assigned as defined in [ReciPys](https://github.com/rvandewater/ReciPys), the preprocessing package developed
+assigned as defined in [ReciPys](https://github.com/anonymized-user/ReciPys), the preprocessing package developed
 alongside YAIB.
 The `GROUP` variable defines which internal dataset variable should be
 used to "group by" for, e.g., aggregating patient vital signs. The
@@ -23,7 +23,7 @@ the common case, time). The other keys in this dictionary define the
 feature columns and outcome variables to be used for prediction.
 
 # Defining new Harmonized Datasets
-We use the ricu package for harmonizing our datasets. You can find additional instructions in our repository https://github.com/rvandewater/YAIB-cohorts for generating cohorts from new datasets. 
+We use the ricu package for harmonizing our datasets. You can find additional instructions in our repository https://github.com/anonymized-user/YAIB-cohorts for generating cohorts from new datasets. 
 ## Define ID types and table structure 
 First, ricu needs to know what tables and columns exist within the data source. This is specified via the JSON configuration file partially shown below.
 ```

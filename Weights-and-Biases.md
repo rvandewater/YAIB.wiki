@@ -1,6 +1,6 @@
 # Hyperparameter Optimization using Weights and Biases Sweeps
 
-[This sweep file](https://github.com/rvandewater/YAIB/blob/development/scripts/sweep_configs/01_experiment_1.yaml) shows an example on how to run a hyperparameter sweep with W&B. The general structure of the YAML should look like this:
+[This sweep file](https://github.com/anonymized-user/YAIB/blob/development/scripts/sweep_configs/01_experiment_1.yaml) shows an example on how to run a hyperparameter sweep with W&B. The general structure of the YAML should look like this:
 ``` yaml
 program: icu-benchmarks
 command:

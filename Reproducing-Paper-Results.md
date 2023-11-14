@@ -1,13 +1,13 @@
 > 📋 This file follows the template for releasing ML research code
 > from [papers with code](https://github.com/paperswithcode/releasing-research-code)
 
-![YAIB](https://github.com/rvandewater/YAIB/blob/development/docs/figures/yaib_logo.png)
+![YAIB](https://github.com/anonymized-user/YAIB/blob/development/docs/figures/yaib_logo.png)
 
 # Yet Another ICU Benchmark: _A Flexible Multi-Center Framework for Clinical ML_
 
 This repository is the official implementation of [placeholder](https://arxiv.org/abs/2030.12345).
 See a graphical overview of our framework below:
-![yaib_flow](https://github.com/rvandewater/YAIB/blob/development/docs/figures/yaib_flow_combined.svg)
+![yaib_flow](https://github.com/anonymized-user/YAIB/blob/development/docs/figures/yaib_flow_combined.svg)
 We propose Yet Another ICU Benchmark. It was designed to address the issues of reproduciblity and provide a unified interface to develop
 clinical prediction models for the ICU. An experiment in YAIB consists of four steps: 
 1) Defining clinical concepts from the raw data.
@@ -34,8 +34,8 @@ conda activate yaib
 pip install -e .
 ```
 
-To get the datasets for this paper, please see the [YAIB-cohorts repository](https://github.com/rvandewater/YAIB-cohorts) and
-the [page on the YAIB wiki](https://github.com/rvandewater/YAIB/wiki/Generating-Cohorts). You
+To get the datasets for this paper, please see the [YAIB-cohorts repository](https://github.com/anonymized-user/YAIB-cohorts) and
+the [page on the YAIB wiki](https://github.com/anonymized-user/YAIB/wiki/Generating-Cohorts). You
 will need to get access to the ICU datasets that you want to run by following a credentialing procedure.
 
 ## Training
@@ -78,7 +78,7 @@ the results (see your personal WandB project.
 
 ## Pre-trained Models
 
-You can download pretrained models here: [YAIB-models GitHub repository](https://github.com/rvandewater/YAIB-models).
+You can download pretrained models here: [YAIB-models GitHub repository](https://github.com/anonymized-user/YAIB-models).
 YAIB has built-in functionality to evaluate these models. See the below command for an example:
 
 ```
@@ -100,7 +100,7 @@ icu-benchmarks evaluate \
 
 The current latest results are shown below. Note that major changes have occurred between the classification and regression
 task experiments. However, results should be comparable overall. Updated results will be posted in the near future.
-![Results](https://github.com/rvandewater/YAIB/blob/development/docs/figures/results_yaib.png)
+![Results](https://github.com/anonymized-user/YAIB/blob/development/docs/figures/results_yaib.png)
 
 ## Contributing
 
