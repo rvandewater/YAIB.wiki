@@ -7,7 +7,7 @@ Adding a model consists of three steps:
 2. Add a GIN config file to bind hyperparameters.
 3. Execute YAIB using a simple command.
 
-We detail particular steps below and describe specifics for each case.
+An example for an RNN model is provided in the repository folder: `docs/adding_model`. Putting the `RNN.gin` file in `configs/prediction_models` and the `rnn.py` file into icu_benchmarks/models allows you to run the model fully. We detail particular steps below and describe specifics for each case.
 ## Regular ML
 For standard Scikit-Learn type models (e.g., LGBM), one can
 simply wrap `MLPredictionWrapper` the function with minimal code
