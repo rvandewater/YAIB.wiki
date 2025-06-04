@@ -31,9 +31,9 @@ coverage html
 
 ## Autoformat and lint
 
-For development purposes, we use the `Black` package to autoformat our code and a `Flake8` Linting/CI check:
+For development purposes, we use the `ruff` package to autoformat our code and as Linting/CI check:
 
 ```
-black . -l 127
-flake8 . --count --max-complexity=14 --max-line-length=127 --statistics
+ruff format --line-length 127
+ruff check --line-length 127 --statistics
 ```
